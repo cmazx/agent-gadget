@@ -1,0 +1,6 @@
+.pio/
+__pycache__/
+*.py[cod]
+.venv/
+backup/
+agent-input-keyboard.zip

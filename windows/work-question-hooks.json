@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^request_user_input(_async)?$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -NonInteractive -Command \"Add-Type -AssemblyName System.Windows.Forms; if ([Windows.Forms.Control]::IsKeyLocked('NumLock')) { (New-Object -ComObject WScript.Shell).SendKeys('{NUMLOCK}'); Start-Sleep -Milliseconds 150 }; (New-Object -ComObject WScript.Shell).SendKeys('{NUMLOCK}'); Start-Sleep -Milliseconds 200; (New-Object -ComObject WScript.Shell).SendKeys('{NUMLOCK}')\"",
+            "timeout": 3
+          }
+        ]
+      }
+    ]
+  }
+}

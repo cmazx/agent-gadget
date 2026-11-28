@@ -1,0 +1,40 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^AskUserQuestion$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe",
+            "args": [
+              "-NoProfile",
+              "-NonInteractive",
+              "-Command",
+              "Add-Type -AssemblyName System.Windows.Forms; if ([Windows.Forms.Control]::IsKeyLocked('NumLock')) { (New-Object -ComObject WScript.Shell).SendKeys('{NUMLOCK}'); Start-Sleep -Milliseconds 150 }; (New-Object -ComObject WScript.Shell).SendKeys('{NUMLOCK}'); Start-Sleep -Milliseconds 200; (New-Object -ComObject WScript.Shell).SendKeys('{NUMLOCK}')"
+            ],
+            "timeout": 3
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "matcher": "^(?!AskUserQuestion$).*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe",
+            "args": [
+              "-NoProfile",
+              "-NonInteractive",
+              "-Command",
+              "Add-Type -AssemblyName System.Windows.Forms; if ([Windows.Forms.Control]::IsKeyLocked('NumLock')) { (New-Object -ComObject WScript.Shell).SendKeys('{NUMLOCK}'); Start-Sleep -Milliseconds 150 }; (New-Object -ComObject WScript.Shell).SendKeys('{NUMLOCK}'); Start-Sleep -Milliseconds 200; (New-Object -ComObject WScript.Shell).SendKeys('{NUMLOCK}')"
+            ],
+            "timeout": 3
+          }
+        ]
+      }
+    ]
+  }
+}
