@@ -12,7 +12,7 @@ from unittest.mock import patch
 
 PROJECT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location(
-    "install_signal_hooks", PROJECT / "mac" / "install_signal_hooks.py"
+    "install_macos", PROJECT / "hooks" / "install_macos.py"
 )
 hooks = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(hooks)

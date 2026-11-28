@@ -138,6 +138,10 @@ keyboard input.
 
 ## Agent integration
 
+Hook examples are grouped by agent in [`hooks/claude`](hooks/claude) and
+[`hooks/codex`](hooks/codex). Both agents use the shared
+[macOS installer](hooks/install_macos.py).
+
 The simplest integration is to run `python device.py signal` before asking the
 user a question, then offer answers numbered 1 and 2. The buttons submit those
 numbers to the currently focused application.
@@ -146,9 +150,9 @@ numbers to the currently focused application.
 
 Example hook configurations are provided in:
 
-- [`windows/claude-signal.json`](windows/claude-signal.json) for Claude Code:
+- [`hooks/claude/windows.json`](hooks/claude/windows.json) for Claude Code:
   merge its hook entries into `%USERPROFILE%\.claude\settings.json`.
-- [`windows/work-question-hooks.json`](windows/work-question-hooks.json) for
+- [`hooks/codex/windows.json`](hooks/codex/windows.json) for
   Codex question tools: merge its entries into `%USERPROFILE%\.codex\hooks.json`
   or the hooks file under `CODEX_HOME` if it is set.
 
@@ -170,8 +174,8 @@ The installer adds HID-based notifications for questions and permission
 requests while preserving other settings:
 
 ```sh
-python3 mac/install_signal_hooks.py claude
-python3 mac/install_signal_hooks.py codex
+python3 hooks/install_macos.py claude
+python3 hooks/install_macos.py codex
 ```
 
 Use `both` to configure both agents in one run. The installer records the

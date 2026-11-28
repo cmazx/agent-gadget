@@ -70,6 +70,6 @@ if __name__ == "__main__":
         parser.error("Run on the Mac connected to the USB device")
     device = Path(__file__).resolve().parents[1] / "device.py"
     if not device.is_file():
-        parser.error("Keep mac/install_signal_hooks.py next to its parent project's device.py")
+        parser.error("Keep hooks/install_macos.py next to its parent project's device.py")
     for agent in (["claude", "codex"] if args.agent == "both" else [args.agent]):
         install(agent, device, sys.executable)
